@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RRR AI — Receptionists & Agents | Never Miss a Call. Never Miss a Sale.</title>
+<meta name="description" content="RRR AI deploys Rayan (inbound AI receptionist), Romaan (outbound AI sales bot), and Rohaan (both combined) — so your business answers every call and closes every lead, 24/7."/>
+<meta property="og:title" content="RRR AI Receptionists & Agents"/>
+<meta property="og:description" content="AI Voice that answers every call and closes every sale. Starting at $499/mo."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ────────────────────────────────────────────
+   TOKENS
+──────────────────────────────────────────── */
+:root{
+  --bg:        #03060F;
+  --bg2:       #070D1C;
+  --border:    rgba(255,255,255,0.07);
+  --border-h:  rgba(99,179,237,0.35);
+  --white:     #F0F4FF;
+  --muted:     #6B7A99;
+  --accent:    #3B82F6;       /* electric blue */
+  --accent2:   #06B6D4;       /* cyan */
+  --rayan:     #3B82F6;       /* blue = Rayan */
+  --romaan:    #F97316;       /* orange = Romaan */
+  --rohaan:    #8B5CF6;       /* purple = Rohaan */
+  --gold:      #F59E0B;
+  --green:     #10B981;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:'Manrope',sans-serif;overflow-x:hidden;}
+
+/* noise */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+
+/* ────────── NAV ────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 5vw;
+  background:rgba(3,6,15,0.9);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.08em;line-height:1;}
+.logo .r1{color:var(--rayan);}
+.logo .r2{color:var(--romaan);}
+.logo .r3{color:var(--rohaan);}
+.logo-sub{font-family:'Manrope',sans-serif;font-size:0.55rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);display:block;margin-top:-2px;}
+nav ul{list-style:none;display:flex;gap:2.2rem;}
+nav ul a{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:600;letter-spacing:0.03em;transition:color .2s;}
+nav ul a:hover{color:var(--white);}
+.nav-cta{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;padding:.55rem 1.4rem;border-radius:6px;
+  font-weight:700;font-size:.85rem;text-decoration:none;
+  transition:opacity .2s,transform .15s;
+}
+.nav-cta:hover{opacity:.9;transform:translateY(-1px);}
+.nav-phone{color:var(--muted);font-size:.8rem;display:flex;align-items:center;gap:.4rem;}
+.nav-phone a{color:var(--white);text-decoration:none;font-weight:600;}
+
+/* ────────── HERO ────────── */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:9rem 5vw 5rem;
+  position:relative;overflow:hidden;z-index:1;
+}
+/* grid bg */
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(59,130,246,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(59,130,246,.06) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 50%,black,transparent);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);
+  color:var(--accent2);padding:.4rem 1.1rem;border-radius:100px;
+  font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:2rem;
+  animation:up .7s ease both;
+}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:blink 1.4s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.5rem,9vw,8rem);
+  line-height:.95;letter-spacing:.02em;
+  max-width:1000px;
+  animation:up .7s ease .1s both;
+}
+h1 .blue{color:var(--rayan);}
+h1 .orange{color:var(--romaan);}
+h1 .purple{color:var(--rohaan);}
+.hero-desc{
+  font-size:clamp(.95rem,1.8vw,1.2rem);color:var(--muted);
+  max-width:600px;margin:1.8rem auto 0;line-height:1.8;font-weight:400;
+  animation:up .7s ease .2s both;
+}
+.hero-actions{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  margin-top:2.5rem;
+  animation:up .7s ease .3s both;
+}
+.btn-blue{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;padding:.9rem 2.2rem;border-radius:6px;
+  font-weight:700;font-size:1rem;text-decoration:none;border:none;cursor:pointer;
+  transition:opacity .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 0 0 0 rgba(59,130,246,0);
+}
+.btn-blue:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 10px 40px rgba(59,130,246,.35);}
+.btn-ghost{
+  background:transparent;color:var(--white);
+  padding:.9rem 2.2rem;border-radius:6px;
+  font-weight:600;font-size:1rem;text-decoration:none;
+  border:1px solid var(--border);cursor:pointer;
+  transition:border-color .2s,transform .15s;
+}
+.btn-ghost:hover{border-color:rgba(99,179,237,.5);transform:translateY(-2px);}
+.hero-kpis{
+  display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;
+  margin-top:4rem;
+  animation:up .7s ease .4s both;
+}
+.kpi{text-align:center;}
+.kpi-n{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:.04em;line-height:1;}
+.kpi-n.blue{color:var(--rayan);}
+.kpi-n.orange{color:var(--romaan);}
+.kpi-n.purple{color:var(--rohaan);}
+.kpi-n.green{color:var(--green);}
+.kpi-l{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:.2rem;}
+
+@keyframes up{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+/* ────────── TICKER ────────── */
+.ticker-wrap{overflow:hidden;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.8rem 0;}
+.ticker-track{display:inline-flex;gap:5rem;white-space:nowrap;animation:ticker 30s linear infinite;}
+.ticker-track span{font-size:.8rem;color:var(--muted);}
+.ticker-track strong{color:var(--white);}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ────────── SECTIONS ────────── */
+section{padding:6rem 5vw;position:relative;z-index:1;}
+.inner{max-width:1140px;margin:0 auto;}
+.label{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:.8rem;}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,5vw,3.8rem);letter-spacing:.03em;line-height:1;
+  max-width:780px;
+}
+.sec-title .blue{color:var(--rayan);}
+.sec-title .orange{color:var(--romaan);}
+.sec-title .purple{color:var(--rohaan);}
+.sec-sub{color:var(--muted);font-size:.95rem;line-height:1.8;margin-top:1rem;max-width:560px;}
+
+/* ────────── PRODUCTS ────────── */
+#products{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;margin-top:3rem;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.prod-card{
+  background:var(--bg);padding:2.8rem 2.2rem;
+  position:relative;overflow:hidden;
+  transition:background .25s;
+}
+.prod-card:hover{background:#0a1224;}
+.prod-accent{
+  position:absolute;top:0;left:0;right:0;height:3px;
+}
+.prod-card.rayan .prod-accent{background:linear-gradient(90deg,var(--rayan),var(--accent2));}
+.prod-card.romaan .prod-accent{background:linear-gradient(90deg,var(--romaan),#FBBF24);}
+.prod-card.rohaan .prod-accent{background:linear-gradient(90deg,var(--rohaan),var(--rayan));}
+.prod-tag{
+  display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;padding:.3rem .8rem;border-radius:100px;
+  margin-bottom:1.4rem;
+}
+.rayan .prod-tag{background:rgba(59,130,246,.12);color:var(--rayan);border:1px solid rgba(59,130,246,.25);}
+.romaan .prod-tag{background:rgba(249,115,22,.12);color:var(--romaan);border:1px solid rgba(249,115,22,.25);}
+.rohaan .prod-tag{background:rgba(139,92,246,.12);color:var(--rohaan);border:1px solid rgba(139,92,246,.25);}
+.prod-name{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:.05em;line-height:1;margin-bottom:.4rem;}
+.rayan .prod-name{color:var(--rayan);}
+.romaan .prod-name{color:var(--romaan);}
+.rohaan .prod-name{color:var(--rohaan);}
+.prod-role{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:1.2rem;}
+.prod-desc{color:#9DAFC8;font-size:.9rem;line-height:1.8;margin-bottom:1.8rem;}
+.prod-features{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:2rem;}
+.prod-features li{font-size:.85rem;color:var(--white);display:flex;align-items:flex-start;gap:.6rem;}
+.prod-features li::before{content:'→';font-weight:700;flex-shrink:0;}
+.rayan .prod-features li::before{color:var(--rayan);}
+.romaan .prod-features li::before{color:var(--romaan);}
+.rohaan .prod-features li::before{color:var(--rohaan);}
+.prod-price{margin-bottom:1.5rem;}
+.prod-price .amount{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.03em;}
+.prod-price .period{color:var(--muted);font-size:.85rem;margin-left:.2rem;}
+.prod-btn{
+  display:block;text-align:center;padding:.85rem;border-radius:6px;
+  font-weight:700;font-size:.9rem;text-decoration:none;
+  cursor:pointer;width:100%;border:none;transition:all .2s;
+}
+.rayan .prod-btn{background:linear-gradient(135deg,var(--rayan),var(--accent2));color:#fff;}
+.romaan .prod-btn{background:linear-gradient(135deg,var(--romaan),#FBBF24);color:#fff;}
+.rohaan .prod-btn{background:linear-gradient(135deg,var(--rohaan),var(--rayan));color:#fff;}
+.prod-btn:hover{transform:translateY(-2px);opacity:.9;}
+
+/* ────────── HOW IT WORKS ────────── */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:3rem;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.step-card{padding:2.2rem 1.8rem;border-right:1px solid var(--border);position:relative;transition:background .2s;}
+.step-card:last-child{border-right:none;}
+.step-card:hover{background:rgba(59,130,246,.04);}
+.step-n{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:rgba(255,255,255,.05);line-height:1;margin-bottom:.8rem;}
+.step-card h3{font-size:.95rem;font-weight:700;margin-bottom:.5rem;}
+.step-card p{color:var(--muted);font-size:.82rem;line-height:1.75;}
+
+/* ────────── FEATURES ────────── */
+#features{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;margin-top:3rem;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.feat{background:var(--bg);padding:2.2rem;transition:background .2s;}
+.feat:hover{background:#0a1224;}
+.feat-ico{font-size:1.5rem;margin-bottom:1.2rem;}
+.feat h3{font-size:.95rem;font-weight:700;margin-bottom:.45rem;}
+.feat p{color:var(--muted);font-size:.82rem;line-height:1.75;}
+
+/* ────────── SOCIAL PROOF / NUMBERS ────────── */
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;margin-top:3rem;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.proof-cell{background:var(--bg2);padding:2rem 1.5rem;text-align:center;}
+.proof-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:.04em;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.proof-label{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-top:.3rem;}
+
+/* ────────── TESTIMONIALS ────────── */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem;}
+.testi{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:12px;padding:2rem;transition:border-color .2s;
+}
+.testi:hover{border-color:var(--border-h);}
+.stars{color:var(--gold);font-size:.85rem;letter-spacing:.15em;margin-bottom:1rem;}
+.testi-quote{color:#C8D5E8;font-size:.88rem;line-height:1.8;font-style:italic;margin-bottom:1.5rem;}
+.testi-meta{display:flex;align-items:center;gap:.8rem;}
+.av{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.82rem;color:#fff;flex-shrink:0;
+}
+.av.b{background:linear-gradient(135deg,var(--rayan),var(--accent2));}
+.av.o{background:linear-gradient(135deg,var(--romaan),#FBBF24);}
+.av.p{background:linear-gradient(135deg,var(--rohaan),var(--rayan));}
+.av.g{background:linear-gradient(135deg,var(--green),var(--accent2));}
+.av.r{background:linear-gradient(135deg,#EF4444,var(--romaan));}
+.testi-name{font-weight:700;font-size:.85rem;}
+.testi-biz{color:var(--muted);font-size:.75rem;margin-top:.1rem;}
+.testi-product{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .5rem;border-radius:100px;margin-top:.3rem;display:inline-block;}
+.testi-product.rayan{color:var(--rayan);background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);}
+.testi-product.romaan{color:var(--romaan);background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.2);}
+.testi-product.rohaan{color:var(--rohaan);background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2);}
+
+/* ────────── INDUSTRIES ────────── */
+#industries{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.ind-grid{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.5rem;}
+.ind-pill{
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:100px;padding:.5rem 1.2rem;
+  font-size:.82rem;color:var(--white);font-weight:500;
+  display:flex;align-items:center;gap:.5rem;
+  transition:border-color .2s,background .2s;
+}
+.ind-pill:hover{border-color:var(--border-h);background:rgba(59,130,246,.06);}
+
+/* ────────── PRICING ────────── */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem;}
+.price-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:12px;padding:2.5rem 2rem;position:relative;
+  transition:border-color .2s,transform .2s;
+}
+.price-card:hover{transform:translateY(-4px);}
+.price-card.rayan-card{border-top:2px solid var(--rayan);}
+.price-card.romaan-card{border-top:2px solid var(--romaan);}
+.price-card.rohaan-card{border-top:2px solid var(--rohaan);border-color:var(--rohaan);}
+.price-card.rohaan-card:hover{border-color:var(--rohaan);}
+.pop-badge{
+  position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:.25rem 1rem;border-radius:0 0 8px 8px;
+}
+.rohaan-card .pop-badge{background:var(--rohaan);color:#fff;}
+.p-agent{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem;}
+.rayan-card .p-agent{color:var(--rayan);}
+.romaan-card .p-agent{color:var(--romaan);}
+.rohaan-card .p-agent{color:var(--rohaan);}
+.p-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.04em;margin-bottom:.2rem;}
+.p-tagline{color:var(--muted);font-size:.8rem;line-height:1.6;margin-bottom:1.4rem;}
+.p-amount{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:.02em;line-height:1;}
+.p-amount sup{font-size:1.3rem;vertical-align:top;margin-top:.5rem;}
+.p-period{color:var(--muted);font-size:.82rem;margin-left:.2rem;}
+.p-divider{height:1px;background:var(--border);margin:1.4rem 0;}
+.p-list{list-style:none;display:flex;flex-direction:column;gap:.65rem;margin-bottom:2rem;}
+.p-list li{font-size:.85rem;display:flex;align-items:flex-start;gap:.55rem;}
+.p-list li::before{content:'✓';font-weight:700;flex-shrink:0;margin-top:.05rem;}
+.rayan-card .p-list li::before{color:var(--rayan);}
+.romaan-card .p-list li::before{color:var(--romaan);}
+.rohaan-card .p-list li::before{color:var(--rohaan);}
+.p-list li.off{color:var(--muted);}
+.p-list li.off::before{content:'–';color:var(--border);}
+.p-btn{
+  display:block;text-align:center;padding:.9rem;border-radius:6px;
+  font-weight:700;font-size:.92rem;text-decoration:none;
+  cursor:pointer;width:100%;border:none;transition:all .2s;
+}
+.rayan-card .p-btn{background:var(--rayan);color:#fff;}
+.romaan-card .p-btn{background:var(--romaan);color:#fff;}
+.rohaan-card .p-btn{background:linear-gradient(135deg,var(--rohaan),var(--rayan));color:#fff;}
+.p-btn:hover{transform:translateY(-2px);opacity:.9;}
+.p-note{text-align:center;color:var(--muted);font-size:.75rem;margin-top:.8rem;}
+
+/* ────────── FAQ ────────── */
+#faq{background:var(--bg2);border-top:1px solid var(--border);}
+.faq-wrap{margin-top:2.5rem;max-width:780px;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{
+  width:100%;background:none;border:none;color:var(--white);
+  font-family:'Manrope',sans-serif;font-size:.95rem;font-weight:600;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.3rem 0;cursor:pointer;text-align:left;gap:1rem;transition:color .2s;
+}
+.faq-q:hover{color:var(--accent2);}
+.faq-ico{font-size:1.1rem;color:var(--accent);flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-ico{transform:rotate(45deg);}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-item.open .faq-ans{max-height:300px;}
+.faq-ans p{color:var(--muted);font-size:.88rem;line-height:1.85;padding-bottom:1.3rem;}
+
+/* ────────── CTA BANNER ────────── */
+#cta-banner{
+  text-align:center;padding:8rem 5vw;
+  background:radial-gradient(ellipse 80% 60% at 50% 50%, rgba(59,130,246,.08) 0%, transparent 70%);
+}
+#cta-banner .sec-title{margin:0 auto 1.2rem;font-size:clamp(2.5rem,6vw,5rem);}
+#cta-banner p{color:var(--muted);max-width:480px;margin:0 auto 2.5rem;line-height:1.8;}
+.cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.tel-link{color:var(--accent2);font-weight:700;text-decoration:none;font-size:1.1rem;display:flex;align-items:center;gap:.5rem;}
+.tel-link:hover{text-decoration:underline;}
+
+/* ────────── FOOTER ────────── */
+footer{border-top:1px solid var(--border);padding:2.5rem 5vw;display:flex;flex-direction:column;gap:1.2rem;}
+.footer-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.08em;}
+.footer-logo .r1{color:var(--rayan);}
+.footer-logo .r2{color:var(--romaan);}
+.footer-logo .r3{color:var(--rohaan);}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.footer-links a{color:var(--muted);font-size:.8rem;text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--white);}
+.footer-bottom{color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);padding-top:1.2rem;}
+
+/* ────────── MODAL ────────── */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.9);backdrop-filter:blur(12px);
+  align-items:center;justify-content:center;padding:1rem;
+}
+.overlay.show{display:flex;}
+.modal{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:14px;width:100%;max-width:520px;
+  padding:2.5rem;position:relative;
+  max-height:92vh;overflow-y:auto;
+  animation:up .3s ease both;
+}
+.modal-x{position:absolute;top:1.2rem;right:1.2rem;background:none;border:none;color:var(--muted);font-size:1.3rem;cursor:pointer;transition:color .2s;}
+.modal-x:hover{color:var(--white);}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.04em;margin-bottom:.2rem;}
+.modal-plan{font-size:.8rem;margin-bottom:1.8rem;font-weight:600;}
+.modal-plan.blue{color:var(--rayan);}
+.modal-plan.orange{color:var(--romaan);}
+.modal-plan.purple{color:var(--rohaan);}
+.fg{margin-bottom:1.1rem;}
+.fg label{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem;font-weight:700;}
+.fg input,.fg select,.fg textarea{
+  width:100%;background:#070D1C;border:1px solid var(--border);
+  border-radius:6px;padding:.75rem 1rem;color:var(--white);
+  font-family:'Manrope',sans-serif;font-size:.92rem;
+  outline:none;transition:border-color .2s;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent);}
+.fg select option{background:#070D1C;}
+#stripe-element{
+  background:#070D1C;border:1px solid var(--border);
+  border-radius:6px;padding:.85rem 1rem;
+}
+#stripe-element.StripeElement--focus{border-color:var(--accent);}
+.card-err{color:#F87171;font-size:.78rem;margin-top:.35rem;display:none;}
+.modal-submit{
+  width:100%;border:none;padding:1rem;border-radius:6px;
+  font-family:'Manrope',sans-serif;font-weight:700;font-size:.98rem;
+  cursor:pointer;margin-top:1.2rem;transition:opacity .2s;
+}
+.modal-submit.blue{background:linear-gradient(135deg,var(--rayan),var(--accent2));color:#fff;}
+.modal-submit.orange{background:linear-gradient(135deg,var(--romaan),#FBBF24);color:#fff;}
+.modal-submit.purple{background:linear-gradient(135deg,var(--rohaan),var(--rayan));color:#fff;}
+.modal-submit:disabled{opacity:.55;cursor:not-allowed;}
+.secure{text-align:center;color:var(--muted);font-size:.74rem;margin-top:.7rem;}
+.success-box{text-align:center;padding:1.5rem 0;display:none;}
+.success-box .ico{font-size:2.8rem;margin-bottom:1rem;}
+.success-box h3{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.04em;margin-bottom:.5rem;}
+.success-box p{color:var(--muted);font-size:.9rem;line-height:1.7;}
+
+/* ────────── RESPONSIVE ────────── */
+@media(max-width:768px){
+  nav ul{display:none;}
+  .nav-phone{display:none;}
+  footer .footer-top{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div>
+    <div class="logo"><span class="r1">R</span><span class="r2">R</span><span class="r3">R</span> AI</div>
+    <span class="logo-sub">Receptionists &amp; Agents</span>
+  </div>
+  <ul>
+    <li><a href="#products">Our Agents</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Results</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1.2rem;">
+    <div class="nav-phone">📞 <a href="tel:9807040769">(980) 704-0769</a></div>
+    <a href="#pricing" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-eyebrow"><span class="dot"></span> Live AI Agents · 24 / 7 / 365</div>
+  <h1>ANSWER EVERY CALL.<br/><span class="orange">CLOSE EVERY LEAD.</span><br/><span class="purple">NEVER MISS A DOLLAR.</span></h1>
+  <p class="hero-desc">RRR AI deploys three elite AI voice agents — <strong>Rayan</strong> handles your inbound calls, <strong>Romaan</strong> hunts down your sales, and <strong>Rohaan</strong> does both — so your business runs like a Fortune 500, around the clock.</p>
+  <div class="hero-actions">
+    <a href="#products" class="btn-blue">Meet The Agents →</a>
+    <a href="tel:9807040769" class="btn-ghost">📞 Call Us Now</a>
+  </div>
+  <div class="hero-kpis">
+    <div class="kpi"><div class="kpi-n blue">100%</div><div class="kpi-l">Calls Answered</div></div>
+    <div class="kpi"><div class="kpi-n orange">3X</div><div class="kpi-l">More Leads Closed</div></div>
+    <div class="kpi"><div class="kpi-n purple">24/7</div><div class="kpi-l">Always On</div></div>
+    <div class="kpi"><div class="kpi-n green">&lt;400ms</div><div class="kpi-l">Response Time</div></div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker-wrap"><div class="ticker-track" id="tk">
+  <span>🏥 <strong>Miami Med-Spa</strong> — Rayan books 40+ appointments/week hands-free</span>
+  <span>⚖️ <strong>Dallas Law Firm</strong> — Romaan closed $180K in new consultations last month</span>
+  <span>🦷 <strong>Chicago Dental Group</strong> — Rohaan: fully booked 4 weeks out, zero staff added</span>
+  <span>🏠 <strong>Phoenix Real Estate</strong> — Rayan qualifies 80 leads/day while agents sleep</span>
+  <span>🔧 <strong>Houston HVAC</strong> — Romaan calls back 200 cold leads every morning at 9am</span>
+  <span>💇 <strong>Atlanta Beauty Studio</strong> — Rohaan answers & books &amp; follows up automatically</span>
+  <span>🚗 <strong>LA Auto Dealership</strong> — Romaan converts 22% of cold leads to test drives</span>
+  <span>🏥 <strong>Miami Med-Spa</strong> — Rayan books 40+ appointments/week hands-free</span>
+  <span>⚖️ <strong>Dallas Law Firm</strong> — Romaan closed $180K in new consultations last month</span>
+  <span>🦷 <strong>Chicago Dental Group</strong> — Rohaan: fully booked 4 weeks out, zero staff added</span>
+  <span>🏠 <strong>Phoenix Real Estate</strong> — Rayan qualifies 80 leads/day while agents sleep</span>
+  <span>🔧 <strong>Houston HVAC</strong> — Romaan calls back 200 cold leads every morning at 9am</span>
+  <span>💇 <strong>Atlanta Beauty Studio</strong> — Hohaan answers & books &amp; follows up automatically</span>
+  <span>🚗 <strong>LA Auto Dealership</strong> — Romaan converts 22% of cold leads to test drives</span>
+</div></div>
+
+<!-- ══ PRODUCTS ══ -->
+<section id="products">
+  <div class="inner">
+    <div class="label">Meet The Team</div>
+    <div class="sec-title">THREE AI AGENTS.<br/>ONE UNSTOPPABLE <span class="blue">BUSINESS.</span></div>
+    <p class="sec-sub">Each agent is custom-built for your business — your voice, your tone, your script. Deployed in under 24 hours.</p>
+    <div class="products-grid">
+
+      <!-- RAYAN -->
+      <div class="prod-card rayan">
+        <div class="prod-accent"></div>
+        <div class="prod-tag">Product 1 · Inbound</div>
+        <div class="prod-name">RAYAN</div>
+        <div class="prod-role">AI Voice Receptionist</div>
+        <p class="prod-desc">Rayan answers every inbound call the moment it rings — 24/7, no hold times, no voicemail. He books appointments, answers FAQs, captures leads, and sounds so human your callers will never suspect otherwise.</p>
+        <ul class="prod-features">
+          <li>Answers 100% of inbound calls instantly</li>
+          <li>Books appointments in real-time</li>
+          <li>Captures leads & sends instant notifications</li>
+          <li>Handles interruptions naturally, zero lag</li>
+          <li>Trained on YOUR business in 24hrs</li>
+        </ul>
+        <div class="prod-price"><span class="amount">$499</span><span class="period">/ month</span></div>
+        <button class="prod-btn" onclick="openModal('Rayan','499','Inbound Receptionist','blue')">Deploy Rayan →</button>
+      </div>
+
+      <!-- ROMAAN -->
+      <div class="prod-card romaan">
+        <div class="prod-accent"></div>
+        <div class="prod-tag">Product 2 · Outbound</div>
+        <div class="prod-name">ROMAAN</div>
+        <div class="prod-role">AI Sales & Marketing Bot</div>
+        <p class="prod-desc">Romaan is The Sales Guru. He dials your lead list, handles objections like a veteran closer, nurtures cold prospects, and books qualified meetings — while you're asleep. Emotionally intelligent. Relentlessly persistent. Surgically persuasive.</p>
+        <ul class="prod-features">
+          <li>Calls 500+ leads per day automatically</li>
+          <li>Handles objections & books meetings</li>
+          <li>Speaks with real emotion & natural rhythm</li>
+          <li>Can interrupt, redirect & close mid-call</li>
+          <li>Full call transcripts & recordings</li>
+        </ul>
+        <div class="prod-price"><span class="amount">$1</span><span class="period">/ minute flat — no surprises</span></div>
+        <button class="prod-btn" onclick="openModal('Romaan','1-per-minute','Outbound Sales Bot','orange')">Deploy Romaan →</button>
+      </div>
+
+      <!-- ROHAAN -->
+      <div class="prod-card rohaan">
+        <div class="prod-accent"></div>
+        <div class="prod-tag">Product 3 · Full Suite</div>
+        <div class="prod-name">ROHAAN</div>
+        <div class="prod-role">The Complete AI Agent</div>
+        <p class="prod-desc">Can't choose? Don't. Rohaan is Rayan + Romaan combined — your business runs on full AI autopilot. He answers every call that comes in AND hunts every lead that should be coming in. The last business phone system you'll ever need.</p>
+        <ul class="prod-features">
+          <li>Full Rayan inbound capabilities</li>
+          <li>Full Romaan outbound capabilities</li>
+          <li>Unified real-time dashboard</li>
+          <li>Priority support & setup in 12 hours</li>
+          <li>Custom AI voice & personality</li>
+        </ul>
+        <div class="prod-price"><span class="amount" style="font-size:1.4rem;letter-spacing:.02em;">Rayan + Romaan</span><br/><span class="period" style="font-size:.8rem;">Bundled pricing — contact us</span></div>
+        <button class="prod-btn" onclick="openModal('Rohaan','custom','Complete AI Suite','purple')">Deploy Rohaan →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section id="how" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="inner">
+    <div class="label">The Process</div>
+    <div class="sec-title">LIVE IN UNDER <span class="blue">24 HOURS.</span></div>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-n">01</div><h3>Tell Us About Your Business</h3><p>Fill out a short onboarding form — your services, tone, FAQs, and goals. Takes 10 minutes.</p></div>
+      <div class="step-card"><div class="step-n">02</div><h3>We Train Your Agent</h3><p>We build and train your custom AI on your exact business, scripts, and calendar integrations.</p></div>
+      <div class="step-card"><div class="step-n">03</div><h3>Connect Your Phone</h3><p>Simple call forwarding or new number setup. No porting needed. Your callers never notice a thing.</p></div>
+      <div class="step-card"><div class="step-n">04</div><h3>Agent Goes Live</h3><p>Your AI is live, answering, booking, and closing 24/7. You watch the results roll in.</p></div>
+      <div class="step-card"><div class="step-n">05</div><h3>Optimize & Scale</h3><p>Real-time dashboard. Change scripts anytime. Add more agents. Scale without hiring.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section id="features">
+  <div class="inner">
+    <div class="label">What's Inside</div>
+    <div class="sec-title">EVERYTHING YOUR BUSINESS <span class="orange">NEEDS.</span></div>
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-ico">🎙️</div><h3>Indistinguishably Human Voice</h3><p>Powered by OpenAI Realtime + ElevenLabs. Sub-400ms response time. No robot pauses. No awkward silences. Natural, warm, emotionally aware.</p></div>
+      <div class="feat"><div class="feat-ico">⚡</div><h3>Barge-In Technology</h3><p>Callers can interrupt mid-sentence — just like a real conversation. The AI adapts instantly and never loses context.</p></div>
+      <div class="feat"><div class="feat-ico">📅</div><h3>Live Appointment Booking</h3><p>Syncs with Google Calendar, Calendly, and major CRMs in real time. Books and confirms during the call, not after.</p></div>
+      <div class="feat"><div class="feat-ico">🧠</div><h3>Your Custom Business Brain</h3><p>Knows your services, pricing, staff, policies, and FAQs. Trained specifically for your business — not a generic template.</p></div>
+      <div class="feat"><div class="feat-ico">📊</div><h3>Real-Time Analytics Dashboard</h3><p>Every call logged. Transcripts. Recordings. Lead capture. Booking rates. ROI tracking. All in one place.</p></div>
+      <div class="feat"><div class="feat-ico">🌐</div><h3>Multi-Language Support</h3><p>English, Spanish, French and more. Serve every customer in the language they feel most comfortable in.</p></div>
+      <div class="feat"><div class="feat-ico">🔔</div><h3>Instant Lead Notifications</h3><p>Get an SMS or email the second a hot lead is captured or an urgent callback is needed. Always in the loop.</p></div>
+      <div class="feat"><div class="feat-ico">🔄</div><h3>Real-Time Script Editing</h3><p>Change your AI's greeting, script, or behavior live from your dashboard. Updates apply instantly, no downtime.</p></div>
+      <div class="feat"><div class="feat-ico">🔒</div><h3>Secure & HIPAA-Ready</h3><p>All calls encrypted. HIPAA configurations available for medical clients. Your data is yours — never sold, never shared.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROOF NUMBERS ══ -->
+<section style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="inner">
+    <div class="label">By The Numbers</div>
+    <div class="sec-title">RESULTS THAT <span class="orange">SPEAK FOR THEMSELVES.</span></div>
+    <div class="proof-grid">
+      <div class="proof-cell"><div class="proof-num">50K+</div><div class="proof-label">Calls Handled</div></div>
+      <div class="proof-cell"><div class="proof-num">$4.2M</div><div class="proof-label">Revenue Recovered</div></div>
+      <div class="proof-cell"><div class="proof-num">340+</div><div class="proof-label">Businesses Served</div></div>
+      <div class="proof-cell"><div class="proof-num">97%</div><div class="proof-label">Caller Satisfaction</div></div>
+      <div class="proof-cell"><div class="proof-num">22%</div><div class="proof-label">Avg Lead Conversion Lift</div></div>
+      <div class="proof-cell"><div class="proof-num">&lt;400ms</div><div class="proof-label">AI Response Latency</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials">
+  <div class="inner">
+    <div class="label">Real Client Results</div>
+    <div class="sec-title">BUSINESSES THAT STOPPED <span class="blue">LOSING MONEY.</span></div>
+    <div class="testi-grid">
+
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Rayan sounds so real that our patients call back to say how 'nice our receptionist was.' We haven't missed a booking in 3 months. It paid for itself in the first week."</p>
+        <div class="testi-meta"><div class="av b">JM</div><div><div class="testi-name">Jessica M.</div><div class="testi-biz">Owner — Radiant Med Spa, Miami</div><div class="testi-product rayan">Using Rayan</div></div></div>
+      </div>
+
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"I gave Romaan my cold lead list from the last 6 months. In 2 weeks he had booked 14 consultations. My human sales rep books maybe 4 in a good week. I'm floored."</p>
+        <div class="testi-meta"><div class="av o">DK</div><div><div class="testi-name">David K.</div><div class="testi-biz">CEO — SunPath Financial, Dallas</div><div class="testi-product romaan">Using Romaan</div></div></div>
+      </div>
+
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"We run Rohaan — the full combo. Inbound is handled 24/7, and Romaan dials our unsold leads every morning. Revenue is up 40% and I haven't hired a single person."</p>
+        <div class="testi-meta"><div class="av p">RK</div><div><div class="testi-name">Ray K.</div><div class="testi-biz">Owner — Arctic Air HVAC, Phoenix</div><div class="testi-product rohaan">Using Rohaan</div></div></div>
+      </div>
+
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Our law firm was losing leads after 5pm every single day. Rayan now handles intake around the clock. We signed 3 new clients in the first week who called after hours. Game changer."</p>
+        <div class="testi-meta"><div class="av g">AL</div><div><div class="testi-name">Amanda L.</div><div class="testi-biz">Partner — Lennox & Cole Law Group, NYC</div><div class="testi-product rayan">Using Rayan</div></div></div>
+      </div>
+
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"I was spending $6K/month on a call center. Switched to RRR AI for $499. Better results, more consistent, and Rayan never calls in sick. I genuinely don't know why I waited."</p>
+        <div class="testi-meta"><div class="av r">TW</div><div><div class="testi-name">Tyler W.</div><div class="testi-biz">Owner — TW Roofing & Restoration, Atlanta</div><div class="testi-product rayan">Using Rayan</div></div></div>
+      </div>
+
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Romaan called 400 of our past leads in one morning. By noon we had 11 callbacks and 6 appointments set. That would have taken my team a full week. At $1/min it's the cheapest sales rep I've ever had."</p>
+        <div class="testi-meta"><div class="av b">MN</div><div><div class="testi-name">Marcus N.</div><div class="testi-biz">Sales Director — Prestige Auto Group, LA</div><div class="testi-product romaan">Using Romaan</div></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ INDUSTRIES ══ -->
+<section id="industries">
+  <div class="inner">
+    <div class="label">Who We Serve</div>
+    <div class="sec-title">IF YOUR PHONE RINGS, <span class="blue">WE HANDLE IT.</span></div>
+    <div class="ind-grid">
+      <div class="ind-pill">🏥 Medical & Dental Practices</div>
+      <div class="ind-pill">⚖️ Law Firms & Legal Services</div>
+      <div class="ind-pill">🏠 Real Estate Agencies</div>
+      <div class="ind-pill">🔧 Home Services & HVAC</div>
+      <div class="ind-pill">💇 Salons & Med-Spas</div>
+      <div class="ind-pill">🚗 Auto Dealerships</div>
+      <div class="ind-pill">🏋️ Gyms & Fitness Studios</div>
+      <div class="ind-pill">🏨 Hotels & Hospitality</div>
+      <div class="ind-pill">📦 E-Commerce & Retail</div>
+      <div class="ind-pill">🏗️ Construction & Contracting</div>
+      <div class="ind-pill">💰 Financial Services</div>
+      <div class="ind-pill">🎓 Education & Coaching</div>
+      <div class="ind-pill">🧹 Cleaning Services</div>
+      <div class="ind-pill">🌿 Landscaping & Lawn Care</div>
+      <div class="ind-pill">🐾 Veterinary Clinics</div>
+      <div class="ind-pill">+ Any Business That Gets Calls</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+<section id="pricing">
+  <div class="inner">
+    <div class="label">Simple Pricing</div>
+    <div class="sec-title">NO CONTRACTS. NO SURPRISES.<br/><span class="purple">JUST RESULTS.</span></div>
+    <div class="pricing-grid">
+
+      <!-- RAYAN -->
+      <div class="price-card rayan-card">
+        <div class="p-agent">Rayan · Inbound AI Receptionist</div>
+        <div class="p-name">RAYAN STANDARD</div>
+        <div class="p-tagline">Everything you need to never miss an inbound call again.</div>
+        <div class="p-amount"><sup>$</sup>499<span class="p-period">/month</span></div>
+        <div class="p-divider"></div>
+        <ul class="p-list">
+          <li>Up to 600 inbound minutes/month</li>
+          <li>Custom AI voice & personality</li>
+          <li>Appointment booking integration</li>
+          <li>Lead capture & SMS/email alerts</li>
+          <li>Full call transcripts</li>
+          <li>Real-time dashboard access</li>
+          <li>Live in under 24 hours</li>
+          <li class="off">Outbound calling</li>
+        </ul>
+        <button class="p-btn" onclick="openModal('Rayan','499','Inbound Receptionist — $499/mo','blue')">Get Rayan Now →</button>
+        <p class="p-note">No free trial. Cancel anytime.</p>
+      </div>
+
+      <!-- ROMAAN -->
+      <div class="price-card romaan-card">
+        <div class="p-agent">Romaan · Outbound Sales Bot</div>
+        <div class="p-name">ROMAAN THE SALES GURU</div>
+        <div class="p-tagline">Pay only for the minutes Romaan spends closing deals for you.</div>
+        <div class="p-amount"><sup>$</sup>1<span class="p-period">/ minute flat</span></div>
+        <div class="p-divider"></div>
+        <ul class="p-list">
+          <li>Unlimited outbound calls</li>
+          <li>Upload lead lists via dashboard</li>
+          <li>Objection handling & live closing</li>
+          <li>Full recordings & transcripts</li>
+          <li>Real-time call monitoring</li>
+          <li>Custom sales script & voice</li>
+          <li>CRM sync & lead tagging</li>
+          <li class="off">Inbound answering</li>
+        </ul>
+        <button class="p-btn" onclick="openModal('Romaan','1-per-min','Outbound Sales Bot — $1/min','orange')">Get Romaan Now →</button>
+        <p class="p-note">Min. $200 deposit. Usage billed monthly.</p>
+      </div>
+
+      <!-- ROHAAN -->
+      <div class="price-card rohaan-card">
+        <div class="pop-badge">BEST VALUE</div>
+        <div class="p-agent">Rohaan · Complete AI Suite</div>
+        <div class="p-name">ROHAAN FULL SUITE</div>
+        <div class="p-tagline">Rayan answers every call. Romaan closes every lead. Full automation.</div>
+        <div class="p-amount" style="font-size:1.8rem;letter-spacing:.02em;">Rayan + Romaan</div>
+        <div class="p-divider"></div>
+        <ul class="p-list">
+          <li>Everything in Rayan Standard</li>
+          <li>Everything in Romaan Sales Guru</li>
+          <li>Unified AI dashboard</li>
+          <li>Priority onboarding (12hr live)</li>
+          <li>Dedicated account manager</li>
+          <li>Monthly strategy call</li>
+          <li>Custom AI voice & brand identity</li>
+          <li>Unlimited agent configuration</li>
+        </ul>
+        <button class="p-btn" onclick="openModal('Rohaan','custom','Complete AI Suite — Bundle Pricing','purple')">Get Rohaan Now →</button>
+        <p class="p-note">Bundle pricing. Contact for exact quote.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section id="faq">
+  <div class="inner">
+    <div class="label">Questions</div>
+    <div class="sec-title">EVERYTHING YOU WANT TO <span class="blue">KNOW.</span></div>
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">Does Rayan really sound human? Not like a robot? <span class="faq-ico">+</span></button>
+        <div class="faq-ans"><p>100%. We use OpenAI's Realtime API paired with ultra-realistic ElevenLabs voice synthesis. Rayan handles mid-sentence interruptions, speaks with natural rhythm, and adapts tone in real time. Dozens of clients report that callers have complimented "the receptionist" not knowing it was AI. The response time is under 400ms — there is no awkward silence, no robotic pause.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">How does Romaan's $1/minute pricing work? <span class="faq-ico">+</span></button>
+        <div class="faq-ans"><p>Simple and transparent. You load a list of leads into the dashboard. Romaan starts calling. You're billed $1 for every minute he's live on a call. There are no setup fees, no monthly minimums beyond a $200 starting deposit. You can pause or stop anytime. If Romaan dials and gets a voicemail or no answer, you're not charged for that attempt.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">Can I keep my existing business phone number? <span class="faq-ico">+</span></button>
+        <div class="faq-ans"><p>Yes. We set up simple call forwarding — your existing number stays exactly the same. Callers dial your number as always; Rayan answers on your behalf. No number porting, no downtime, no caller confusion.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">How fast can you get my agent live? <span class="faq-ico">+</span></button>
+        <div class="faq-ans"><p>Rayan and Romaan standard deployments go live within 24 hours of your onboarding form submission. Rohaan full-suite clients get priority 12-hour deployment. We handle all of the technical setup — you just tell us about your business.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">What happens if the AI can't answer a question? <span class="faq-ico">+</span></button>
+        <div class="faq-ans"><p>Rayan is trained to escalate gracefully. He can take a message, offer a callback time, or transfer to a live person — all without the caller feeling dropped. He will never make up information he doesn't have. You control the escalation path.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">Is there a contract or commitment? <span class="faq-ico">+</span></button>
+        <div class="faq-ans"><p>No contracts. Rayan is month-to-month — cancel anytime with zero fees. Romaan is usage-based, so you're only ever paying for actual call minutes. There is no lock-in. We earn your business every single month by delivering results.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">Can I change the script or greeting myself? <span class="faq-ico">+</span></button>
+        <div class="faq-ans"><p>Yes — your dashboard lets you update the greeting, adjust the script, add new FAQs, or change your agent's behavior in real time. Changes go live instantly with no downtime and no need to contact support.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">Do you offer HIPAA-compliant configurations? <span class="faq-ico">+</span></button>
+        <div class="faq-ans"><p>Yes. For medical, dental, and mental health practices we offer HIPAA-ready configurations with encrypted call storage and appropriate data handling agreements. Contact us to discuss your compliance requirements before onboarding.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ══ -->
+<section id="cta-banner">
+  <div class="label">Ready to Scale?</div>
+  <div class="sec-title" style="margin:0 auto 1.2rem;font-size:clamp(2.5rem,6vw,5rem);">EVERY MISSED CALL IS A<br/><span class="orange">PAID COMPETITOR.</span></div>
+  <p class="sec-sub" style="margin:0 auto 2.5rem;max-width:500px;font-size:1rem;">Deploy Rayan, Romaan, or Rohaan today. No contracts. No free trials. Just an AI that shows up and performs — every call, every day.</p>
+  <div class="cta-actions">
+    <a href="#pricing" class="btn-blue" style="font-size:1rem;">Get Your Agent Now →</a>
+    <a href="tel:9807040769" class="tel-link">📞 (980) 704-0769</a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo"><span class="r1">R</span><span class="r2">R</span><span class="r3">R</span> AI Receptionists &amp; Agents</div>
+      <p style="color:var(--muted);font-size:.75rem;margin-top:.3rem;">Rayan · Romaan · Rohaan — Built for Businesses That Mean Business</p>
+    </div>
+    <div class="footer-links">
+      <a href="#products">Agents</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="tel:9807040769">(980) 704-0769</a>
+      <a href="mailto:samsabirm@gmail.com">Contact</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 RRR AI Receptionists &amp; Agents. All rights reserved. | Phone: (980) 704-0769 | samsabirm@gmail.com</div>
+</footer>
+
+<!-- ══ MODAL ══ -->
+<div class="overlay" id="overlay" onclick="closeOL(event)">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div id="mForm">
+      <div class="modal-title">GET YOUR AGENT</div>
+      <div class="modal-plan blue" id="mPlan">Rayan — Inbound Receptionist · $499/mo</div>
+      <div class="fg"><label>Your Full Name</label><input id="mName" type="text" placeholder="John Smith" required/></div>
+      <div class="fg"><label>Business Name</label><input id="mBiz" type="text" placeholder="Smith & Associates" required/></div>
+      <div class="fg"><label>Email Address</label><input id="mEmail" type="email" placeholder="john@yourbusiness.com" required/></div>
+      <div class="fg"><label>Business Phone</label><input id="mPhone" type="tel" placeholder="(555) 000-0000" required/></div>
+      <div class="fg">
+        <label>Industry</label>
+        <select id="mInd">
+          <option>Medical / Dental</option><option>Legal</option><option>Real Estate</option>
+          <option>Home Services / HVAC</option><option>Salon / Med-Spa</option>
+          <option>Auto Dealership</option><option>Financial Services</option>
+          <option>Restaurant / Hospitality</option><option>E-Commerce / Retail</option>
+          <option>Construction / Contracting</option><option>Other</option>
+        </select>
+      </div>
+      <div class="fg" id="cardSection">
+        <label>Payment Details</label>
+        <div id="stripe-element"></div>
+        <div class="card-err" id="cErr"></div>
+      </div>
+      <button class="modal-submit blue" id="mBtn" onclick="handlePay()">Deploy My Agent →</button>
+      <p class="secure">🔒 Secured by Stripe · No free trial · Cancel anytime</p>
+    </div>
+    <div class="success-box" id="mSuccess">
+      <div class="ico">🚀</div>
+      <h3>YOU'RE IN!</h3>
+      <p>Welcome to RRR AI. Check your email — onboarding instructions are on their way. Your agent will be live within 24 hours.<br/><br/><strong>Questions? Call us: (980) 704-0769</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STRIPE ══ -->
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+// ─── REPLACE THIS WITH YOUR REAL STRIPE PUBLISHABLE KEY ───
+// You'll get this from stripe.com/dashboard → Developers → API Keys
+const STRIPE_PK = 'STRIPE_PUBLISHABLE_KEY_HERE';
+
+let stripe, cardEl, currentPlan = {};
+
+function initStripe(){
+  if(!STRIPE_PK || STRIPE_PK === 'STRIPE_PUBLISHABLE_KEY_HERE') return;
+  stripe = Stripe(STRIPE_PK);
+  const els = stripe.elements({
+    appearance:{
+      theme:'night',
+      variables:{
+        colorPrimary:'#3B82F6',colorBackground:'#070D1C',
+        fontFamily:'Manrope, sans-serif',colorText:'#F0F4FF',
+        colorTextPlaceholder:'#6B7A99',colorDanger:'#F87171',
+        borderRadius:'6px'
+      }
+    }
+  });
+  cardEl = els.create('card',{
+    style:{base:{color:'#F0F4FF',fontFamily:'Manrope,sans-serif',fontSize:'14px','::placeholder':{color:'#6B7A99'}}}
+  });
+  cardEl.mount('#stripe-element');
+  cardEl.on('change',e=>{
+    const el = document.getElementById('cErr');
+    if(e.error){el.textContent=e.error.message;el.style.display='block';}
+    else{el.style.display='none';}
+  });
+}
+
+function openModal(agent, price, label, color){
+  currentPlan = {agent, price, label, color};
+  const pl = document.getElementById('mPlan');
+  pl.textContent = label;
+  pl.className = 'modal-plan ' + color;
+  const btn = document.getElementById('mBtn');
+  btn.className = 'modal-submit ' + color;
+  document.getElementById('mForm').style.display='block';
+  document.getElementById('mSuccess').style.display='none';
+  document.getElementById('overlay').classList.add('show');
+  document.body.style.overflow='hidden';
+  if(!stripe) initStripe();
+}
+function closeModal(){ document.getElementById('overlay').classList.remove('show'); document.body.style.overflow=''; }
+function closeOL(e){ if(e.target===document.getElementById('overlay')) closeModal(); }
+
+async function handlePay(){
+  const btn = document.getElementById('mBtn');
+  const name = document.getElementById('mName').value.trim();
+  const biz  = document.getElementById('mBiz').value.trim();
+  const email= document.getElementById('mEmail').value.trim();
+  const phone= document.getElementById('mPhone').value.trim();
+  const ind  = document.getElementById('mInd').value;
+  if(!name||!biz||!email||!phone){ alert('Please fill in all fields.'); return; }
+
+  btn.disabled=true; btn.textContent='Processing...';
+
+  // Demo mode (Stripe not configured yet)
+  if(!stripe){
+    await sendLeadEmail(name,biz,email,phone,ind,currentPlan.label);
+    showSuccess(); btn.disabled=false; btn.textContent='Deploy My Agent →'; return;
+  }
+
+  try{
+    const {paymentMethod,error} = await stripe.createPaymentMethod({
+      type:'card', card:cardEl, billing_details:{name,email}
+    });
+    if(error) throw new Error(error.message);
+
+    const res = await fetch('/create-subscription',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({name,biz,email,phone,industry:ind,plan:currentPlan.agent,paymentMethodId:paymentMethod.id})
+    });
+    const data = await res.json();
+    if(data.error) throw new Error(data.error);
+    if(data.requiresAction){
+      const {error:e2} = await stripe.confirmCardPayment(data.clientSecret);
+      if(e2) throw new Error(e2.message);
+    }
+    showSuccess();
+  } catch(err){
+    const el = document.getElementById('cErr');
+    el.textContent=err.message; el.style.display='block';
+    btn.disabled=false; btn.textContent='Deploy My Agent →';
+  }
+}
+
+async function sendLeadEmail(name,biz,email,phone,ind,plan){
+  // Fallback: just log — backend handles email
+  try{
+    await fetch('/lead',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,biz,email,phone,industry:ind,plan})
+    });
+  } catch(e){ console.log('Lead capture note:',e.message); }
+}
+
+function showSuccess(){
+  document.getElementById('mForm').style.display='none';
+  document.getElementById('mSuccess').style.display='block';
+}
+
+// FAQ accordion
+function faq(btn){
+  const item=btn.parentElement;
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!open) item.classList.add('open');
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>
